@@ -1,0 +1,48 @@
+---
+description: Contesto e architettura del progetto Pào Pào Kombucha Sales Agents
+globs:
+alwaysApply: true
+---
+
+# Pào Pào Kombucha — Sales Agents Pipeline
+
+## Cosa è questo progetto
+Macchina di vendita ad agenti virtuali che vende casse di kombucha artigianale a
+**Pub/Bar (B2B on-trade)** e **privati (D2C)**, appoggiandosi allo store **Shopify
+esistente** (piano Grow). Modello no-employee, budget basso (~€0-150/mese).
+
+## Architettura a 3 agenti
+- **HUNTER** (`src/agents/hunter.js`): trova locali via OpenStreetMap/Overpass (gratis)
+  o Google Places (a consumo), li arricchisce e calcola un `fit_score` 0-100.
+- **CLOSER** (`src/agents/closer.js`): outreach personalizzato via email (Resend) e
+  WhatsApp (Cloud API), qualifica le risposte, gestisce le obiezioni con Claude.
+- **FULFILLER** (`src/agents/fulfiller.js`): crea Draft Order Shopify, invia il link
+  di pagamento, schedula il riordino.
+- **ORCHESTRATOR** (`src/agents/orchestrator.js`): coordina un ciclo completo, pensato
+  per girare schedulato (Vercel Cron / GitHub Actions).
+
+## Stack
+Next.js 14 (App Router) · Supabase (CRM/datastore) · Anthropic SDK (Claude) ·
+Resend (email) · WhatsApp Cloud API · Shopify Admin REST API (Draft Orders).
+
+## Vincolo Shopify FONDAMENTALE
+Lo store è su **piano Grow**. Da aprile 2026 le funzioni B2B native sono disponibili
+anche su Grow: Company, fino a 3 cataloghi wholesale via Markets, prezzi a volume,
+quantity rules, payment terms. Restano Plus-only: cataloghi illimitati, assegnazione
+diretta catalogo a company/sede, acconti e pagamenti parziali.
+
+Scelta di prodotto: **pagamento sempre immediato, nessun net term** (zero rischio credito).
+
+Il FULFILLER (`src/agents/fulfiller.js`) usa una strategia a due percorsi:
+1. **B2B nativo** (`src/lib/shopifyB2B.js`, GraphQL): promuove il lead a Company +
+   location e crea l'ordine sul catalogo wholesale. Prezzi gestiti da Shopify.
+2. **Fallback Draft Order** (`src/lib/shopify.js`, REST): se l'API rifiuta per limiti
+   di piano (la docs marca ancora alcune mutation come "Plus only" nonostante il
+   rollout), si ripiega sui Draft Orders con sconto volume calcolato da `priceForCases()`.
+
+Mantieni SEMPRE entrambi i percorsi e il flag `err.planLimited` che innesca il fallback.
+Prerequisito B2B nativo: lo store deve usare "new Shopify Markets" (verificare in admin).
+
+## Dati e tabelle
+Schema in `src/lib/schema.sql`: `leads`, `conversations`, `orders`, `tasks`.
+Il client Supabase condiviso è in `src/lib/clients.js` (export `db`).

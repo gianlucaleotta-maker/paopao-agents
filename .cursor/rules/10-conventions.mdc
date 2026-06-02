@@ -1,0 +1,28 @@
+---
+description: Convenzioni di codice e stile
+globs: src/**/*.js
+alwaysApply: true
+---
+
+# Convenzioni di codice
+
+- **ES Modules** (`"type": "module"` nel package.json). Usa sempre `import`, mai `require`.
+- Ogni agente è eseguibile sia come **modulo importabile** sia da **CLI** tramite il
+  guard `if (import.meta.url === \`file://\${process.argv[1]}\`)`. Mantieni questo pattern.
+- Le chiamate a Claude passano SEMPRE dagli helper `askJSON` / `askText` in
+  `src/lib/clients.js`. Non istanziare nuovi client Anthropic altrove.
+- Tutta la configurazione viene da `cfg` (in `clients.js`), che legge da env. Non
+  hardcodare prezzi, modelli o credenziali.
+- **Tipografia (preferenza utente, applicare ovunque, IT ed EN)**: usa le **virgole**,
+  mai i trattini lunghi (em-dash). Vale per prompt, copy, email, messaggi, commenti
+  rivolti all'utente finale.
+- Gestione errori: i loop batch non devono fermarsi su un singolo lead fallito;
+  cattura l'errore, logga `lead.name` e continua.
+- Aderenza Shopify Grow: vedi regola 00-project. Mantieni il doppio percorso
+  B2B nativo + fallback Draft Order. Non rimuovere il controllo `err.planLimited`.
+
+## Quando aggiungi un nuovo agente o tool
+1. Mettilo in `src/agents/` o `src/lib/`.
+2. Riusa `db`, `claude`, `askJSON`, `askText`, `cfg`.
+3. Aggiorna `orchestrator.js` se va inserito nel ciclo.
+4. Aggiorna lo schema in `src/lib/schema.sql` se servono nuove tabelle/colonne.

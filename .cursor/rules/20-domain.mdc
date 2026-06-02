@@ -1,0 +1,31 @@
+---
+description: Conoscenza di dominio (kombucha, vendita on-trade) e compliance
+globs:
+alwaysApply: false
+---
+
+# Dominio: kombucha e vendita on-trade
+
+## Prodotto
+Pào Pào Kombucha: artigianale **vivo**, prodotto in Italia (Meda, Brianza),
+**non microfiltrato e non pastorizzato**. Formato 330ml. Gusti: Classico,
+Yuzu-Rosmarino, Lemongrass-Zenzero, Alloro-Pepe Rosa, Lavanda-Camomilla, oltre
+allo "Scatolamix". Posizionamento: alternativa analcolica premium per aperitivo,
+prodotto healthy/funzionale, mercato in espansione.
+
+## Implicazioni commerciali (usare nei pitch del CLOSER)
+- **Prodotto vivo** → refrigerazione necessaria, scadenza più breve di una bibita
+  pastorizzata: enfatizzare rotazione rapida in un bar.
+- **Margine locale** → il bar rivende a 5-7€/bottiglia: leva di vendita primaria.
+- **Minimo d'ordine** e sconti volume: vedi `priceForCases()`.
+- **Campioni omaggio** alla prima consegna per abbattere la barriera del brand sconosciuto.
+
+## Compliance (attenzione, non inventare claim)
+- Kombucha NON è alcolica nei limiti di legge ma può contenere tracce: NON definirla
+  mai "0.0% garantito" senza dato analitico. Usare "analcolica" con prudenza.
+- NON fare claim salutistici medici (cura, dimagrimento, ecc.): vietati dal
+  Reg. UE 1924/2006 sui claim nutrizionali e salutistici. Restare su gusto, naturalità,
+  artigianalità.
+- Outreach a freddo B2B verso P.IVA: ammesso per email professionali pertinenti, ma
+  prevedere sempre opt-out. Per WhatsApp serve template approvato Meta per il primo
+  contatto a freddo.
